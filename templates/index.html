@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Ransomware Detection System</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+        }
+
+        input {
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 30px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stats {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>Machine Learning-Based Ransomware Detection</h1>
+
+    <p>
+        Upload a CICAndMal2017 network-flow CSV file
+        for ransomware prediction.
+    </p>
+
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input
+            type="file"
+            name="file"
+            accept=".csv"
+            required
+        >
+
+        <br>
+
+        <button type="submit">
+            Analyze File
+        </button>
+
+    </form>
+
+
+    {% if result %}
+
+        <div class="result">
+            {{ result }}
+        </div>
+
+        <div class="stats">
+
+            <p>
+                Total network flows analyzed:
+                <b>{{ total_rows }}</b>
+            </p>
+
+            <p>
+                Ransomware-like flows:
+                <b>{{ ransomware_count }}</b>
+            </p>
+
+            <p>
+                Benign flows:
+                <b>{{ benign_count }}</b>
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
